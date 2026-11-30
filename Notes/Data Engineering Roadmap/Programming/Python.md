@@ -66,7 +66,7 @@ A variable is a name that holds the assigned data to it so it can be referenced 
 
 When a variable is assigned a value in Python, unlike a primitive variable in a language such as C, it does not directly hold the value in memory. Instead, a variable name is used to reference an *object* in memory.
 
-In CPython, an object contains a common structure known as the **PyObject header**, along with additional data specific to the object's data type. The PyObject header contains the reference count and type pointer.
+In CPython, an object contains a common structure known as the **PyObject header**, along with additional data specific to the object's data type. The **PyObject header** contains the reference count and type pointer.
 
 For example, an integer object is known internally as a **PyLongObject**, which contains the PyObject header and integer-specific data.
 
@@ -74,6 +74,8 @@ For example, an integer object is known internally as a **PyLongObject**, which 
 x = 1000
 y = 2000
 ```
+
+Under the hood this looks like
 
 ```mermaid
 flowchart LR
@@ -130,23 +132,21 @@ flowchart LR
 
 ### PyObject Header
 
-The PyObject header contains two pieces of information common to CPython objects:
+The **PyObject header** contains two pieces of information common to CPython objects:
 
-- **Reference Count:** Keeps track of how many references exist to the object in memory. As references are added or removed, the reference count generally increases or decreases. When the reference count of an ordinary object reaches zero, CPython deallocates the object.
-- **Type Pointer:** Stores a memory address that points to another object in memory known as a *type object*. This object defines the data type, what operations can be performed, what methods are available, and how objects of that type are managed in memory.
+- <u>Reference Count</u>: Keeps track of how many references exist to the object in memory. As references are added or removed, the reference count generally increases or decreases. When the reference count of an ordinary object reaches zero, CPython deallocates the object.
+- <u>Type Pointer</u>: Stores a memory address that points to another object in memory known as a *type object*. This object defines the data type, what operations can be performed, what methods are available, and how objects of that type are managed in memory.
 
-In the example above, although variables x and y reference two separate integer objects, their type pointers point to the same integer type object. This eliminates the need to store the same type information and functionality within every individual integer object.
-
-> Side note: The reference count tracks references from more than just variables. Other objects, such as lists and dictionaries, can also reference an object.
+> In the example above, although variables x and y reference two separate integer objects, their type pointers point to the same integer type object. This eliminates the need to store the same type information and functionality within every individual integer object.
 
 ### Object-Specific Data
 
 In addition to the PyObject header, an object contains data specific to its data type. For an integer object in CPython 3.12, this consists of two components:
 
-- **Metadata:** Contains information about how the numerical data should be interpreted, including whether the integer is positive, negative, or zero and how many internal digits are used to represent it.
-- **Numerical Data:** Contains the numerical magnitude of the integer itself.
+- <u>Metadata</u>: Contains information about how the numerical data should be interpreted, including whether the integer is positive, negative, or zero and how many internal digits are used to represent it.
+- <u>Numerical Data</u>: Contains the numerical magnitude of the integer itself.
 
-> **Side note:** Internal digits are not the same as decimal digits. CPython typically uses 30 bits per internal digit, which means that both `1000` and `2000` require only one internal digit.
+> Side note: Internal digits are not the same as decimal digits. CPython typically uses 30 bits per internal digit, which means that both `1000` and `2000` require only one internal digit.
 
 The PyObject header, metadata, and numerical data are not separate Python objects. They are all components of the same integer object in memory. However, the type object that the type pointer references **is a separate object in memory**.
 

@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 x = 1000
 y = 2000
 
