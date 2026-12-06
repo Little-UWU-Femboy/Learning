@@ -297,12 +297,43 @@ These are functions that require setup of another object to be used at all since
 
 ### Operations
 
-These are special operations that happen when using symbols like +, -, >, etc
+These are special operations that happen when using symbols like +, -, >, etc that happen behind the scene.
 
 
 
 ## Where functions come from
 
-1. <u>Standard library</u>: This means when installing python itself, these functions are predefined and created by someone else so they just have to be called by the programmer.
+1. <u>Standard library</u>: This means when installing python itself, these functions are predefined and created by someone else so they just have to be called by the programmer like `print()`. There can also be class specific ones like the `upper()` for all variables that are the *str* type. Another example is the `abs()` function from the math module. Even though that needs to be imported, it is still part of the standard library and not a third party one.
 2. <u>Third party libraries</u>: These does not come predownloaded when installing python. Instead, these are downloaded on the side and once done then a bunch of predefined functions and custom data types can be used without having to make them still. Some examples are numpy, tensorflow, pandas, etc.
 3. <u>Custom functions</u>: these are functions made by the programmer to do specific things needed no other places can provide. For example, creating a function to calculate the number of times salt falls from the sky which is a random function most likely never created before.
+
+###  Methods vs functions
+
+When it comes to methods, they have the syntax of `VariableName.function(parameters)` and this makes it so the function call is applied to that object instance specifically.
+
+When it comes to functions, these just need to have their name called and are considered standalone since they do not depend on an object to be created to be used. They are called like `FunctionName(parameters)`.
+
+<u>Examples</u>
+
+A built in standalone function is the `len()` that takes a single parameter which will return the number of items (number) in the variable. For example, this will not work on a number since there is nothing to actually count, but putting a string inside it will return the number of characters inside the string.
+
+A class method (function) will be the `upper()` method that is part of the string class. When this is called on a string variable. This returns a version of the string that has all upper case letters.
+
+```python
+name = "Jack"
+x = 50
+
+print(len(name)) # returns 4
+print(len(x)) # causes error and stops program
+
+temp = name.upper() # returns JACK as string
+print(temp)
+
+tempTwo = x.upper() # Method not part of integer class
+```
+
+> [!TIP]
+>
+> The integer version of `len()` is called `bit_length()` that is a method off the integer class. This does not take any parameters and it returns the number (in int form) of bits needed to store that number.
+
+# String Functions
