@@ -16,9 +16,9 @@ This is made by putting a # as the first thing followed by any other text. For e
 
 ## Display content to screen
 
-To display anything to the screen, python has a special function called `print()`. This is something called a *built in function* meaning that when python is installed it automatically comes with it and does not have to be hand made each time by each user. 
+To display anything to the screen, python has a special function called `print()`. This is something called a built in function meaning that when python is installed it automatically comes with it and does not have to be hand made each time by each user. 
 
-To display text to the screen, the words must be wrapped inside a pair of single or double quotes and all placed inside the parentheses. For example, `print("Hello, world!")` or `print('Hello, world!')` will display the message "Hello, world" to the terminal.
+To display text to the screen, the words must be wrapped inside a pair of single or double quotes and all placed inside the parentheses (this is called a **string**). For example, `print("Hello, world!")` or `print('Hello, world!')` will display the message "Hello, world" to the terminal.
 
 ### What is a function
 
@@ -61,6 +61,10 @@ Next line""")
 # Variables
 
 A variable is a name that holds the assigned data to it so it can be referenced later on by that name.
+
+### Creating a variable
+
+To create a variable, create a name and use the equal sign to give it a value. For example, `name = "Jack"` or `age = 20`.
 
 ## How variables work in memory
 
@@ -134,7 +138,7 @@ flowchart LR
 
 The **PyObject header** contains two pieces of information common to CPython objects:
 
-- <u>Reference Count</u>: Keeps track of how many references exist to the object in memory. As references are added or removed, the reference count generally increases or decreases. When the reference count of an ordinary object reaches zero, CPython deallocates the object.
+- <u>Reference Count</u>: Keeps track of how many references exist to the object in memory. As references are added or removed, the reference count generally increases or decreases. When the reference count of an ordinary object reaches zero, it is deallocated from memory by the **garbage collector**.
 - <u>Type Pointer</u>: Stores a memory address that points to another object in memory known as a *type object*. This object defines the data type, what operations can be performed, what methods are available, and how objects of that type are managed in memory.
 
 > In the example above, although variables x and y reference two separate integer objects, their type pointers point to the same integer type object. This eliminates the need to store the same type information and functionality within every individual integer object.
@@ -148,6 +152,157 @@ In addition to the PyObject header, an object contains data specific to its data
 
 > Side note: Internal digits are not the same as decimal digits. CPython typically uses 30 bits per internal digit, which means that both `1000` and `2000` require only one internal digit.
 
-The PyObject header, metadata, and numerical data are not separate Python objects. They are all components of the same integer object in memory. However, the type object that the type pointer references **is a separate object in memory**.
+The PyObject header, metadata, and numerical data are not separate Python objects. They are all components of the same integer object in memory. However, the type object that the type pointer references is a separate object in memory.
 
 > Side note: While all CPython objects share the common PyObject header, the structure of their object-specific data differs depending on the data type. The diagram above is a simplified representation of an integer object in CPython 3.12.
+
+###  Using print function
+
+One way to see the value of a variable is to print it out using the built in `print()`. This is done by just putting the variable name inside the function as an input.
+
+There is also a way to be more descriptive with this by typing out a string and still putting in the value to print. This is done by using the double quote and just at the start of the quotes put the letter f (this is called an **f-string**). Inside the double quotes type out text like normal and to add the variable to it put a pair of curly braces and the variable name inside it.
+
+Another, but more basic way, to do it is adding a string then comma separating the variable name and then adding another comma to add another string if needed and repeat the cycle.
+
+> When comma separating the values using the basic way it will auto add spaces between each thing broken by the commas.
+
+```python
+name = "Jack"
+age = 20
+print(name, age) # Just print out both values
+print(f"My name is {name} and age is {age}.") # f-string
+print("My name is", name, "my age is", age) # Basic print
+```
+
+# Getting user input
+
+To get input from a user, use the built in `input()` function.
+
+This function call will make the program wait until user input it received from the user and once it has then it will continue running as normal. The most basic way to use this is to just call the function without any input like `input()`. However, this is very confusing since it will make it hard for a user to know when or what they should input.
+
+To make the input function more descriptive, put as a parameter a string inside like `input("Enter name: ")` and that will be displayed to the user so they know when and what to give input.
+
+Once the input it entered, but not assigned to a value it will be discarded by the program so it cannot be referenced in the future. To keep the value given by the user this needs to be assigned to a variable. This is done the exact same way as creating a variable, but instead of assigning it a value by hand assign it equal to the function call. For example, `name = input("Enter name: ")` then do `print(name)`.
+
+
+
+## Dynamic vs Static values
+
+When assigning or getting input for variables, there are two ways to categorize these as **static** or **dynamic**.
+
+### Static
+
+A variable is considered **static** if the value assigned to it is *hard coded* meaning the programmer gave the specific value themselves like `name = "Jack"` and the only way this would change in value is if the programmer changes the value themselves. No matter how many times this program is ran, that variable name will always have the exact same value.
+
+### Dynamic
+
+A variable is considered **dynamic** if the value given it it is not hard coded since it can be different per time the program is ran. For example, when getting the input of a user name, someone can enter a different name each time and this will be reflected in the program.
+
+# Data Types
+
+A **data type** is a way to describe what a variable is, what operations can be done on it, etc. There are many different data types in python like: *bool*, *str*, *none*, *float*, and *int* for True/False values (literally), strings, keyword **none**, decimal numbers, and integers respectfully.
+
+The way the data type for a variable is determined is by the value it is currently assigned. For example, `x = True` will have the representation of:
+
+- The label reference in memory will be "x"
+- The value that is held is true
+- The data type will be bool
+
+### Breaking down types
+
+There are three ways to group data types
+
+#### No value
+
+This is only one data type with it being the *none* type when a value is assigned the keyword **none**.
+
+#### Single value
+
+This can only hold one data value. These are data types like *int*, *float*, *bool*, and *str*.
+
+### Multi value types
+
+This single data type can hold more than one value and these are things like *list*, *dict*, *set*, and *tuple*. These are considered data structures or collections.
+
+### Dynamic Language
+
+Unlike other languages like C where once a variable has its data type specified it cannot be changed no matter what, python is different. A variable can be given one value like true so it then has the type of bool, but in the next like be assigned a number like 50 and now have the data type of int. This is one of the biggest things python has different compared to other languages.
+
+### Value in memory
+
+In memory, since variables only exist as long as they have one reference, if the variable gets assigned a different data type then it had before then one reference to that object is removed by the **garbage collector**.
+
+```mermaid
+flowchart LR
+    subgraph N["Namespace"]
+        x["x"]
+    end
+    subgraph H["Heap memory"]
+        jack["str object: 'Jack'"]
+        fifty["int object: 50"]
+    end
+    x --> jack
+    style jack fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style fifty fill:#f1f5f9,stroke:#94a3b8,color:#475569
+```
+
+The new object version of this can still be referenced by the same variable name, but it will have a different memory address. This can be seen using the built in function `id()`. Put a single variable in and this will return an integer of the memory location of the variable.
+
+Another built in function that can be used is the `type()`. This also takes one parameter and will return a string representation of what the data type of that object is.
+
+This change will happen even if two variables reference the same integer object in memory because anything of the object type is considered **immutable**. This means once that variable is assigned that value, in memory it cannot be changed unless that variable no longer references that object and instead references the new object. This can be seen in the following example:
+
+```python
+x = 50
+y = x
+
+print(f"x ID = {id(x)}")
+print(f"y ID = {id(y)}")
+print(f"x = {x}")
+print(f"y = {y}")
+
+x = 650
+
+print(f"x ID = {id(x)}")
+print(f"y ID = {id(y)}")
+print(f"x = {x}")
+print(f"y = {y}")
+```
+
+However, it is important to know that not all python object are considered **immutable**. Types that do not follow that behavior are called **mutable** objects meaning if it gets a new value from its old one this does not dereference the old object and instead just updates the value.
+
+> [!TIP]
+>
+> The **garbage collector** is how memory is managed automatically for the user. This will remove object from memory that no longer have an references to it unlike C where this is all done manually.
+
+> [!NOTE]
+>
+> Due to python being a dynamic language, this does contribute to the slowness of the language.
+
+# Functions
+
+These are ways to pass data into something and get a new value out of it.
+
+## Function Types
+
+There are three different ways to categorize these:
+
+### Standalone
+
+These are functions that just work on their own and require no previous setup of anything. Two examples are the `type()` and `print()` function.
+
+### Method of class
+
+These are functions that require setup of another object to be used at all since they belong to that data type only. Once an instance of that data type is created then it can use the data from it. For example, the `upper()` and `replace()` methods of the string data type.
+
+### Operations
+
+These are special operations that happen when using symbols like +, -, >, etc
+
+
+
+## Where functions come from
+
+1. <u>Standard library</u>: This means when installing python itself, these functions are predefined and created by someone else so they just have to be called by the programmer.
+2. <u>Third party libraries</u>: These does not come predownloaded when installing python. Instead, these are downloaded on the side and once done then a bunch of predefined functions and custom data types can be used without having to make them still. Some examples are numpy, tensorflow, pandas, etc.
+3. <u>Custom functions</u>: these are functions made by the programmer to do specific things needed no other places can provide. For example, creating a function to calculate the number of times salt falls from the sky which is a random function most likely never created before.

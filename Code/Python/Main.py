@@ -1,11 +1,16 @@
-x = 1000
-y = 2000
+x = 50
+y = x
 
-print(type(x))               # <class 'int'>
-print(type(y))               # <class 'int'>
+print(f"x ID = {id(x)}")
+print(f"y ID = {id(y)}")
+print(f"x = {x}")
+print(f"y = {y}")
 
-print(type(x) is type(y))    # True
+x = 6.50
 
-print(id(type(x)))
-print(id(type(y)))
-print(id(int))
+print(f"x ID = {id(x)}")
+print(f"y ID = {id(y)}")
+print(f"x = {x}")
+print(f"y = {y}")
+
+print(f"x TYPE = {type(x)}")
