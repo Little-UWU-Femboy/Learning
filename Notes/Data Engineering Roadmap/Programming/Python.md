@@ -337,3 +337,98 @@ tempTwo = x.upper() # Method not part of integer class
 > The integer version of `len()` is called `bit_length()` that is a method off the integer class. This does not take any parameters and it returns the number (in int form) of bits needed to store that number.
 
 # String Functions
+
+There are different categories of string functions which are: types, math, transformations, cleaning, searching, and validation.
+
+## Types
+
+The built-in function `type()` mentioned before will take in a single parameter. This will return, as a string, the data type the variable is.
+
+The function built-in function `str()` will convert any other data type into a string representation of it. For example, if trying to add two strings together it will combine them into one string, but can only be done if both variables are the string type.
+
+```python
+age = 20
+print(age) # All good
+sentence = "My age is"
+print(sentence + age) # causes error since age is an int
+print(sentence + str(age)) # now works since both are strings
+```
+
+##  Math
+
+The first built-in function is the `len()`. This is used to count how many characters in the string. For example, this is good for checking if a passwords meets a minimum length. This returns the length of the string back as an int.
+
+ There is a string specific method called `count()`. This takes in a single parameter of a string. This will return how many times, in an int, that specific word appears in the string. For example, if wanting to see if any unwanted characters are in the string.
+
+> [!IMPORTANT]
+>
+> This method call is case sensitive.
+
+```python
+text = """
+Internet is good
+Internet is nice
+internet is fast
+"""
+
+print(text.count("Internet")) # Returns 2
+```
+
+## Transformations
+
+ There is a string specific method `replace()` that will change all of a specific type of string/character into another specified value. This does NOT change the instance of the current string and just returns a new version of the string. To use this it will take two parameters:
+
+1. The string/character to replace
+2. What to replace the string/characters with
+
+> [!IMPORTANT]
+>
+> This is case sensitive.
+
+```python
+date = "10/20/30"
+date = date.replace("/", "-")
+print(date) # Now is 10-20-30
+```
+
+###  Method Chaining
+
+A topic called <u>method chaining</u> is when than one method is called on the same instance variable at a time. For example, `text.replace("x", "y").replace("c", "g")`.
+
+The way this is evaulated is from left to right. With the result from the previous method call being given to the next method call in the chain. In the example above:
+
+1. Get the string from the variable name "text"
+2. Replace all instances of x with y and return string to next method call
+3. Take that new string and replace all c with g
+
+### Operator
+
+The symbol like +  can be used on functions to do special things with them.
+
+Adding together two string will do concationation between the two strings. For example, `FullName = first + last`. 
+
+> [!NOTE]
+>
+> This does not auto add a space between the two strings.
+
+### F-Strings
+
+When printing information, instead of doing it the complicated way with the `print()` of having to add multiple + or comma separated variables, there is a better way to do this with <u>f-strings</u>.
+
+To use <u>f-strings</u>, use the print function like normal but inside it put a pair of parenthesis and just outside that string put the letter f. Now type a string out like normal inside it, but when wanting to put a value inside the string, just put a pair of curly braces inside and inside those the variable name. For example, `print(f"My name is {VariableName} and more")`.
+
+This is useful to do even more complex data manipulation like doing whole operations on the variable just inside the curly brances and the data.
+
+Another big this helps with is auto converting the non-string values into string versions. For example:
+
+```python
+age = 20
+name = "Jack"
+inSchool = True
+
+print(f"My name is {name} and age is {age} and it is {inSchool} I go to school")
+```
+
+> [!NOTE]
+>
+> To put a pair of curly braces inside either use the escape sequence of \ to put where ever in the sentence or just put another pair of curly brances inside 

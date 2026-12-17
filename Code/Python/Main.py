@@ -1,18 +1,5 @@
-x = 50
-y = x
+age = 20
+name = "Jack"
+inSchool = True
 
-print(f"x ID = {id(x)}")
-print(f"y ID = {id(y)}")
-print(f"x = {x}")
-print(f"y = {y}")
-
-x = 50
-
-print(f"x ID = {id(x)}")
-print(f"y ID = {id(y)}")
-print(f"x = {x}")
-print(f"y = {y}")
-
-print(f"x TYPE = {type(x)}")
-
-print(f"Bits needed to store value x: {x.bit_length()}")
+print(f"My name is {name} and age is {age} and it is {inSchool} I go to school")
