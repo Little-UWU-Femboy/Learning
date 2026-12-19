@@ -27,8 +27,6 @@ button.style.cursor = 'pointer';
 button.style.overflow = 'visible';
 button.style.color = green;
 </script>
-
-
 ```java
 import java.util.Scanner;
 
@@ -43,9 +41,9 @@ public class Main{
 
 ### Text Basics
 
-To make text **bold** use `****` and place text inside or ctrl+b
+To make text **bold** use \**** and place text inside or ctrl+b
 
-To make text *italic* use `**` and place text inside or ctrl+i
+To make text *italic* use \*\* and place text inside or ctrl+i
 
 To make text <u>underlined</u> use `<ul></ul>` and place text inside or ctrl+u
 
@@ -85,8 +83,8 @@ These list can also be nested. To do this just click tab on the current and a ne
 
 
 - [ ] This is an exampleOf a check box
-  - [x] that is nested inside
-- [ ] here
+  - [ ] that is nested inside
+- [x] here
 
 ### Footnote
 
@@ -108,7 +106,8 @@ When writing code, there are two ways to do this:
 print("Example Here")
 
 def csvparser(x: int,y: int) -> int:
-  return x + y
+    z =  x + y
+    return z
 ```
 
 ### Math
