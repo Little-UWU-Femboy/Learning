@@ -431,4 +431,24 @@ print(f"My name is {name} and age is {age} and it is {inSchool} I go to school")
 
 > [!NOTE]
 >
-> To put a pair of curly braces inside either use the escape sequence of \ to put where ever in the sentence or just put another pair of curly brances inside 
+> To put a pair of curly braces inside either use the escape sequence of \ to put where ever in the sentence or just put another pair of curly braces inside 
+
+### String spliting
+
+There is a way to break up a string into separate ones. This is typically done to extract values from a string. For example, if a string was a birthday, it can be broken down by the / to extract the three separate values from it and do something with them.
+
+The `split()` method will do this. This will take one parameter with that being a string of what to separate the string by. This will return an *array* (in python they are called a **list**). Each index will have the value up until that character or sequence of characters appear (not including the character(s) itself) then repeat until the end of the string.
+
+### String repeating
+
+Say there is a particular string that needs to be repeated multiple times like the word "ha". Instead of having to type it out each time, use the * operator. For example, instead of typing out "ha" 20 times, just do `"ha" * 20` and this is the same thing. Not only does it save time, but it is also cleaner to look at.
+
+## Extraction
+
+There are times when extracting specific parts of a string is needed, but it does not need to be broken down either like the `split()` method. For example, wanting to see where the first instance of a particular word occurred.
+
+To python, it does not see a string as a single thing, it sees a string as individual characters. Each character in a string has a position (called *index*).
+
+Indexing has a positive and negative side. The positive size will start from left to right with the first character in the string being in index 0 to the $n-1$ character.
+
+One way python is unique is it allows negative indexing. This starts from $-1 \text{ to } n$ and this will iterate through the list from right to left.
