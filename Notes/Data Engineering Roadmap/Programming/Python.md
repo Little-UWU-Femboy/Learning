@@ -395,7 +395,7 @@ print(date) # Now is 10-20-30
 
 A topic called <u>method chaining</u> is when than one method is called on the same instance variable at a time. For example, `text.replace("x", "y").replace("c", "g")`.
 
-The way this is evaulated is from left to right. With the result from the previous method call being given to the next method call in the chain. In the example above:
+The way this is evaluated is from left to right. With the result from the previous method call being given to the next method call in the chain. In the example above:
 
 1. Get the string from the variable name "text"
 2. Replace all instances of x with y and return string to next method call
@@ -405,7 +405,7 @@ The way this is evaulated is from left to right. With the result from the previo
 
 The symbol like +  can be used on functions to do special things with them.
 
-Adding together two string will do concationation between the two strings. For example, `FullName = first + last`. 
+Adding together two string will do concatenation between the two strings. For example, `FullName = first + last`. 
 
 > [!NOTE]
 >
@@ -417,7 +417,7 @@ When printing information, instead of doing it the complicated way with the `pri
 
 To use <u>f-strings</u>, use the print function like normal but inside it put a pair of parenthesis and just outside that string put the letter f. Now type a string out like normal inside it, but when wanting to put a value inside the string, just put a pair of curly braces inside and inside those the variable name. For example, `print(f"My name is {VariableName} and more")`.
 
-This is useful to do even more complex data manipulation like doing whole operations on the variable just inside the curly brances and the data.
+This is useful to do even more complex data manipulation like doing whole operations on the variable just inside the curly braces and the data.
 
 Another big this helps with is auto converting the non-string values into string versions. For example:
 
@@ -439,6 +439,12 @@ There is a way to break up a string into separate ones. This is typically done t
 
 The `split()` method will do this. This will take one parameter with that being a string of what to separate the string by. This will return an *array* (in python they are called a **list**). Each index will have the value up until that character or sequence of characters appear (not including the character(s) itself) then repeat until the end of the string.
 
+```python
+x = "This is a silly thing - here - with me"
+result = x.split("-")
+print(result) # returns --> ['This is a silly thing ', ' here ', ' with me']
+```
+
 ### String repeating
 
 Say there is a particular string that needs to be repeated multiple times like the word "ha". Instead of having to type it out each time, use the * operator. For example, instead of typing out "ha" 20 times, just do `"ha" * 20` and this is the same thing. Not only does it save time, but it is also cleaner to look at.
@@ -452,3 +458,24 @@ To python, it does not see a string as a single thing, it sees a string as indiv
 Indexing has a positive and negative side. The positive size will start from left to right with the first character in the string being in index 0 to the $n-1$ character.
 
 One way python is unique is it allows negative indexing. This starts from $-1 \text{ to } n$ and this will iterate through the list from right to left.
+
+To use indexing, type the variable name followed by a pair of brackets. Inside, put the index requested. The syntax looks like `Varable[index]`.
+
+### Slicing
+
+When instead of getting just one character from the **list**, there is a technique called *slicing*. This is when a range of values is obtained instead of just a single one. The thing returned is just another copy of that same data type but with the newly obtained values only.
+
+The syntax for this is still the pair of brackets next to the variable. Inside, it will have the starting index to copy from then place a colon inside it followed by the index to stop coping from.
+
+>  [!IMPORTANT]
+>
+> The final number in the slice is NOT inclusive. This means it will copy all values UP to that point but not including that final point.
+
+```python
+x = "hello"
+y = x[0:4] # Has value 'hell'
+z = x[-1:-3] # Has value 'llo'
+print(y)
+print(z)
+```
+
