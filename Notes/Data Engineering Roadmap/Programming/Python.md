@@ -437,7 +437,7 @@ print(f"My name is {name} and age is {age} and it is {inSchool} I go to school")
 
 There is a way to break up a string into separate ones. This is typically done to extract values from a string. For example, if a string was a birthday, it can be broken down by the / to extract the three separate values from it and do something with them.
 
-The `split()` method will do this. This will take one parameter with that being a string of what to separate the string by. This will return an *array* (in python they are called a **list**). Each index will have the value up until that character or sequence of characters appear (not including the character(s) itself) then repeat until the end of the string.
+The `split()` method will do this. This will take one parameter with that being a string of what to separate the string by. This will return a **list** (an array in C).
 
 ```python
 x = "This is a silly thing - here - with me"
@@ -461,21 +461,86 @@ One way python is unique is it allows negative indexing. This starts from $-1 \t
 
 To use indexing, type the variable name followed by a pair of brackets. Inside, put the index requested. The syntax looks like `Varable[index]`.
 
+> [!CAUTION]
+>
+> Negative indexing does not work exactly as it looks. Secretly, when using a negative number, python will take that value and add the length of the object from that.
+>
+> For example, the size of a string is 5. Getting index -3 would actually look like $-3 + 5 = 2$.
+
 ### Slicing
 
-When instead of getting just one character from the **list**, there is a technique called *slicing*. This is when a range of values is obtained instead of just a single one. The thing returned is just another copy of that same data type but with the newly obtained values only.
+Instead of getting just one character from a string, there is a technique called *slicing*. This is when a range of values is obtained instead of just a single one. The returned value is a new instance of that string, but with the specified values.
 
-The syntax for this is still the pair of brackets next to the variable. Inside, it will have the starting index to copy from then place a colon inside it followed by the index to stop coping from.
+The syntax for this is still the pair of brackets next to the variable. Inside, it will have the starting index to copy from then place a colon inside it followed by the index to stop coping from. This looks like `Variable[Start Number: End number]`.
 
 >  [!IMPORTANT]
 >
-> The final number in the slice is NOT inclusive. This means it will copy all values UP to that point but not including that final point.
+>  The final number in the slice is NOT inclusive. This means it will copy all values UP to that point but not including that final point.
+
+> [!IMPORTANT]
+>
+> The slicing must follow the below rule or else it will just return an empty object
+> $$
+> P_{\text{start position}} \ngeq P_{\text{end position}}
+> $$
+
+> [!NOTE]
+>
+> An end position does not need to be specified. If the start is given and no end then it will auto copy from the specified start all the way to the end of the object. The colon still needs to be there to separate everything. Vice versa can be applied to omit the start and specify an end.
+>
+> > [!TIp]
+> >
+> > To have a negative starting position and copy the rest of something, omit the ending position. 
 
 ```python
 x = "hello"
 y = x[0:4] # Has value 'hell'
-z = x[-1:-3] # Has value 'llo'
+z = x[-3:-1] # Has value 'll'
+a = x[-3:0] # Has value '' since under the hood this becomes x[2:0] which breaks the rule
+b = x[-3:] # Has value 'llo' since under the hood this becomes x[2:]
 print(y)
 print(z)
 ```
 
+### Skipping
+
+When slicing, there is a way to specify how many characters to jump before copying the next piece of data. This is done by adding another colon at after the ending position and putting a number there. This looks like `Variable[Start:End:Skip]`.
+
+For example, doing `x[0:10:2]` will not get all indexs from 0 - 9, instead it will only get 0, 2, 4, 6, and 8.
+
+```python
+text = "Hello, Friend"
+print(len(text))
+x = 0
+
+for i in text: # Will be talked about later
+    print(f"{i} = {x}")
+    x+=1
+
+result = text[0:len(text):2]
+print(result)
+```
+
+If no step value is given then it automatically is one.
+
+## Cleaning
+
+There are times when spacing needs to be removed from a string. This is where three methods called `lstrip()`, `rstrip()`, and `strip()` come in. They will remove specified contnet from the string. By default, they remove whitespace. If a specified thing is passed into it then it will remove that from it.
+
+This returns a new instance of that text with the new modifications.
+
+These methods do NOT search the entire string. Instead, they will remove characters UNTIL it encounters a character not specified. The left specified one starts from left to right. The right specifying one goes from right to left. The general one goes left and right.
+
+```python
+text = " XY -This is a nice XY thing XY"
+
+text = text.strip("XY") # This does not remove the first XY because it enounters a space first, but it does remove the right XY. Middle XY is kept.
+
+print(text)
+```
+
+> An example use case of this is checking if text has extra white space. For example, if the input obtained should be "Engineering" which should be 11 characters only. However, if they added spaces to there something like `print(len(text.strip()))` can be done and it will show if there are any extra whitespaces in the text.
+
+## Case Conversion
+
+There are times when text need to follow a specific set of rules like all upper case or all lower case. For that, there are methods to do this called `upper()` and `lower()` that converts all letters in the string to upper or lower case. This will return a new instance of that string back.
