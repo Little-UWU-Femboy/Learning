@@ -28,4 +28,3 @@ Women who always goes to the shop. She knows about the time travel and its rules
     2. Can only visit people who visited the coffee shop before
     3. Only one seat can send the person to the past. That seat cannot be left at all while in the past
     4. Time limit in visiting the past
-- The

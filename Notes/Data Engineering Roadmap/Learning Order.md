@@ -16,19 +16,3 @@
 7. Spark (with PySpark)
 8. Microsoft Azure (with cloud computing topics)
 
-
-
-# Songs
-
-* AIYOU - Eve
-* Night Dancer - imase
-* Fight Song - Eve
-* Tarantino - Lisa
-* SaWaDiKa - Lisa
-* Gabriela - KATSEYE
-* Jane Doe - Kenshi Yonezu
-* ヨルシカ - あぶ - n buna
-* Study Me - ZUTOMAYO
-
-
-
