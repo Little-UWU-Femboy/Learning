@@ -544,3 +544,7 @@ print(text)
 ## Case Conversion
 
 There are times when text need to follow a specific set of rules like all upper case or all lower case. For that, there are methods to do this called `upper()` and `lower()` that converts all letters in the string to upper or lower case. This will return a new instance of that string back.
+
+When people do thing we are fine, they should realize the weapons are not always physical. They are the dead that should never come back to life. The small people who think they realize the small times people should be able to think.
+
+The movies are a good thing to see
