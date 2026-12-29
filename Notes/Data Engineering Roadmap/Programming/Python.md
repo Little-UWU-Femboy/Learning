@@ -525,7 +525,7 @@ If no step value is given then it automatically is one.
 
 ## Cleaning
 
-There are times when spacing needs to be removed from a string. This is where three methods called `lstrip()`, `rstrip()`, and `strip()` come in. They will remove specified contnet from the string. By default, they remove whitespace. If a specified thing is passed into it then it will remove that from it.
+There are times when spacing needs to be removed from a string. This is where three methods called `lstrip()`, `rstrip()`, and `strip()` come in. They will remove specified content from the string. By default, they remove whitespace. If a specified thing is passed into it then it will remove that from it.
 
 This returns a new instance of that text with the new modifications.
 
@@ -541,10 +541,12 @@ print(text)
 
 > An example use case of this is checking if text has extra white space. For example, if the input obtained should be "Engineering" which should be 11 characters only. However, if they added spaces to there something like `print(len(text.strip()))` can be done and it will show if there are any extra whitespaces in the text.
 
-## Case Conversion
+### Case Conversion
 
 There are times when text need to follow a specific set of rules like all upper case or all lower case. For that, there are methods to do this called `upper()` and `lower()` that converts all letters in the string to upper or lower case. This will return a new instance of that string back.
 
 When people do thing we are fine, they should realize the weapons are not always physical. They are the dead that should never come back to life. The small people who think they realize the small times people should be able to think.
 
 The movies are a good thing to see
+
+## Word Searching
